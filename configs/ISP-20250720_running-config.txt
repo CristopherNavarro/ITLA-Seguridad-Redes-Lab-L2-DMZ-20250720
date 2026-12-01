@@ -1,0 +1,60 @@
+Building configuration...
+
+Current configuration : 1098 bytes
+!
+! Last configuration change at 02:57:12 UTC Tue Dec 1 2026
+!
+version 15.2
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname ISP-20250720
+!
+boot-start-marker
+boot-end-marker
+!
+no aaa new-model
+no ip icmp rate-limit unreachable
+!
+no ip domain lookup
+no ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+ip tcp synwait-time 5
+!
+interface FastEthernet0/0
+ description Link to FGT-20250720 port1
+ ip address 200.7.20.1 255.255.255.252
+ ip nat inside
+ duplex full
+!
+interface FastEthernet1/0
+ description Link to NAT-Internet
+ ip address dhcp
+ ip nat outside
+ duplex full
+!
+ip nat inside source list 1 interface FastEthernet1/0 overload
+ip forward-protocol nd
+!
+no ip http server
+no ip http secure-server
+!
+access-list 1 permit any
+!
+line con 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line aux 0
+ exec-timeout 0 0
+ privilege level 15
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login
+!
+end
