@@ -1,0 +1,189 @@
+config system global
+    set admintimeout 60
+    set alias "FortiGate-VM64-KVM"
+    set gui-theme mariner
+    set hostname "FGT-20250720"
+    set timezone 04
+end
+config system interface
+    edit "port1"
+        set vdom "root"
+        set ip 200.7.20.2 255.255.255.252
+        set allowaccess ping
+        set type physical
+        set alias "WAN"
+        set lldp-reception enable
+        set role wan
+        set snmp-index 1
+    next
+    edit "port2"
+        set vdom "root"
+        set type physical
+        set alias "LAN-Trunk"
+        set device-identification enable
+        set lldp-transmission enable
+        set role lan
+        set snmp-index 2
+    next
+    edit "port3"
+        set vdom "root"
+        set ip 172.20.7.1 255.255.255.0
+        set allowaccess ping
+        set type physical
+        set alias "DMZ"
+        set role dmz
+        set snmp-index 3
+    next
+    edit "port4"
+        set vdom "root"
+        set ip 192.168.42.143 255.255.255.0
+        set allowaccess ping https ssh http
+        set type physical
+        set alias "MGMT"
+        set snmp-index 4
+    next
+    edit "VLAN10"
+        set vdom "root"
+        set ip 10.7.10.1 255.255.255.0
+        set allowaccess ping
+        set device-identification enable
+        set role lan
+        set snmp-index 13
+        set interface "port2"
+        set vlanid 10
+    next
+    edit "VLAN20"
+        set vdom "root"
+        set ip 10.7.20.1 255.255.255.0
+        set allowaccess ping
+        set device-identification enable
+        set role lan
+        set snmp-index 14
+        set interface "port2"
+        set vlanid 20
+    next
+end
+config system dns
+    set primary 8.8.8.8
+    set secondary 1.1.1.1
+end
+config system console
+    set output standard
+end
+config system settings
+    set gui-dns-database enable
+    set gui-multiple-interface-policy enable
+end
+config system dhcp server
+    edit 2
+        set default-gateway 10.7.10.1
+        set netmask 255.255.255.0
+        set interface "VLAN10"
+        config ip-range
+            edit 1
+                set start-ip 10.7.10.10
+                set end-ip 10.7.10.100
+            next
+        end
+        set dns-server1 8.8.8.8
+    next
+    edit 3
+        set default-gateway 10.7.20.1
+        set netmask 255.255.255.0
+        set interface "VLAN20"
+        config ip-range
+            edit 1
+                set start-ip 10.7.20.10
+                set end-ip 10.7.20.100
+            next
+        end
+        set dns-server1 8.8.8.8
+    next
+end
+config firewall address
+    edit "SRV-DMZ"
+        set associated-interface "port3"
+        set subnet 172.20.7.10 255.255.255.255
+    next
+    edit "FQDN-Alpine-CDN"
+        set type fqdn
+        set fqdn "dl-cdn.alpinelinux.org"
+    next
+end
+config system dns-server
+    edit "port3"
+        set mode forward-only
+    next
+end
+config firewall policy
+    edit 1
+        set name "DMZ_to_LAN_Deny"
+        set srcintf "port3"
+        set dstintf "VLAN10" "VLAN20"
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set logtraffic all
+    next
+    edit 2
+        set name "VLAN10_to_DMZ_HTTPS"
+        set srcintf "VLAN10"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "SRV-DMZ"
+        set schedule "always"
+        set service "HTTPS"
+        set logtraffic all
+    next
+    edit 3
+        set name "VLAN20_to_DMZ_SSH"
+        set srcintf "VLAN20"
+        set dstintf "port3"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "SRV-DMZ"
+        set schedule "always"
+        set service "SSH"
+        set logtraffic all
+    next
+    edit 4
+        set name "LAN_to_DMZ_Deny"
+        set srcintf "VLAN10" "VLAN20"
+        set dstintf "port3"
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set logtraffic all
+    next
+    edit 5
+        set name "DMZ_to_WAN_Alpine_Updates"
+        set srcintf "port3"
+        set dstintf "port1"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "FQDN-Alpine-CDN"
+        set schedule "always"
+        set service "HTTP" "HTTPS"
+        set logtraffic all
+        set nat enable
+    next
+    edit 6
+        set name "DMZ_to_WAN_Deny"
+        set srcintf "port3"
+        set dstintf "port1"
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set logtraffic all
+    next
+end
+config router static
+    edit 1
+        set gateway 200.7.20.1
+        set device "port1"
+    next
+end
