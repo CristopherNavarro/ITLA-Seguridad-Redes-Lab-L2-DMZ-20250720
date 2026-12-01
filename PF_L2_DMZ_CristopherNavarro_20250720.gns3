@@ -1,0 +1,72 @@
+{
+    "auto_close": false,
+    "auto_open": false,
+    "auto_start": false,
+    "drawing_grid_size": 25,
+    "grid_size": 75,
+    "name": "PF_L2_DMZ_CristopherNavarro_20250720",
+    "project_id": "2411fb47-e654-48ed-ad1e-6596e607e435",
+    "revision": 9,
+    "scene_height": 1000,
+    "scene_width": 2000,
+    "show_grid": false,
+    "show_interface_labels": false,
+    "show_layers": false,
+    "snap_to_grid": false,
+    "supplier": null,
+    "topology": {
+        "computes": [],
+        "drawings": [
+            {
+                "drawing_id": "f217684a-0829-416c-a3ca-834b51e554ba",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<text font-family=\"TypeWriter\" font-size=\"10\" fill=\"#000000\">Cristopher Navarro - 2025-0720\nLab L2: DMZ Aislada con Actualizaciones Controladas</text>",
+                "x": -420,
+                "y": -340,
+                "z": 2
+            },
+            {
+                "drawing_id": "7dd3b33e-a2ac-498b-8204-4c59a4e92ad2",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<text font-family=\"TypeWriter\" font-size=\"10\" fill=\"#000000\">DMZ: 172.20.7.0/24\nSRV-DMZ: 172.20.7.10</text>",
+                "x": 240,
+                "y": -80,
+                "z": 2
+            },
+            {
+                "drawing_id": "223f9d85-7981-4991-9808-2c37b94f5fbc",
+                "locked": false,
+                "rotation": 0,
+                "svg": "<text font-family=\"TypeWriter\" font-size=\"10\" fill=\"#000000\">VLAN 10 (Usuarios): 10.7.10.0/24\nVLAN 20 (Admin): 10.7.20.0/24</text>",
+                "x": -120,
+                "y": 420,
+                "z": 2
+            }
+        ],
+        "links": [
+            {"link_id": "1367bb4b-c5c0-4351-b9cf-25d6df261649", "nodes": [{"adapter_number": 0, "node_id": "d82a1688-a180-4809-9d42-cae9871b5702", "port_number": 0}, {"adapter_number": 1, "node_id": "6f727af3-1e94-4c9c-b89b-72ff892c5e74", "port_number": 0}]},
+            {"link_id": "23bd3f75-e172-4f26-87d2-816df8758924", "nodes": [{"adapter_number": 0, "node_id": "6f727af3-1e94-4c9c-b89b-72ff892c5e74", "port_number": 0}, {"adapter_number": 0, "node_id": "b60ceb06-84e9-4963-99a0-2d44d8ce3cec", "port_number": 0}]},
+            {"link_id": "fcfaf8b5-13a9-42bb-93e2-b18d5731a729", "nodes": [{"adapter_number": 1, "node_id": "b60ceb06-84e9-4963-99a0-2d44d8ce3cec", "port_number": 0}, {"adapter_number": 0, "node_id": "5551e8d2-2613-4bf8-8db1-c66eeb1a5213", "port_number": 0}]},
+            {"link_id": "083f631f-7dd1-44da-bd6f-b76eafbef728", "nodes": [{"adapter_number": 2, "node_id": "b60ceb06-84e9-4963-99a0-2d44d8ce3cec", "port_number": 0}, {"adapter_number": 0, "node_id": "0a7343fb-c9dd-409c-a1fb-bd48a8868129", "port_number": 0}]},
+            {"link_id": "238426db-802a-475f-836a-5fd5eab47784", "nodes": [{"adapter_number": 1, "node_id": "5551e8d2-2613-4bf8-8db1-c66eeb1a5213", "port_number": 0}, {"adapter_number": 0, "node_id": "f19f2fcd-384e-4de7-81f1-f52bd2fca649", "port_number": 0}]},
+            {"link_id": "1800b649-9ad3-4412-8c8f-440959ad7474", "nodes": [{"adapter_number": 2, "node_id": "5551e8d2-2613-4bf8-8db1-c66eeb1a5213", "port_number": 0}, {"adapter_number": 0, "node_id": "7aba6b68-a67f-45eb-b223-85c018c580de", "port_number": 0}]},
+            {"link_id": "fcb07101-3eef-40a5-831c-8eaabddb5ff4", "nodes": [{"adapter_number": 3, "node_id": "b60ceb06-84e9-4963-99a0-2d44d8ce3cec", "port_number": 0}, {"adapter_number": 0, "node_id": "83e29fb0-9ead-453f-a2a0-85e01c4f50ca", "port_number": 0}]}
+        ],
+        "nodes": [
+            {"compute_id": "vm", "name": "NAT-Internet", "node_id": "d82a1688-a180-4809-9d42-cae9871b5702", "node_type": "nat", "template_id": "df8f4ea9-33b7-3e96-86a2-c39bc9bb649c", "x": 0, "y": -320},
+            {"compute_id": "vm", "name": "ISP-20250720", "node_id": "6f727af3-1e94-4c9c-b89b-72ff892c5e74", "node_type": "dynamips", "properties": {"image": "c7200-adventerprisek9-mz.152-4.S6.image", "platform": "c7200", "ram": 512, "slot0": "C7200-IO-FE", "slot1": "PA-FE-TX"}, "template_id": "0a9536ea-c2a5-4993-a954-3b077747a4ae", "x": -1, "y": -180},
+            {"compute_id": "vm", "name": "FGT-20250720", "node_id": "b60ceb06-84e9-4963-99a0-2d44d8ce3cec", "node_type": "qemu", "properties": {"adapters": 8, "hda_disk_image": "FGT_VM64_KVM-v7.0.9.M-build0444-FORTINET.out.kvm.qcow2", "hdb_disk_image": "empty30G.qcow2", "options": "-cpu max", "ram": 2048}, "template_id": "e569c93c-f57c-4a2b-affa-c9bf4d1cd6b8", "x": 0, "y": 0},
+            {"compute_id": "vm", "name": "SRV-DMZ", "node_id": "0a7343fb-c9dd-409c-a1fb-bd48a8868129", "node_type": "docker", "properties": {"adapters": 1, "image": "alpine:latest"}, "template_id": "3c492563-51c2-4e7e-b466-bea9253585c6", "x": 280, "y": 1},
+            {"compute_id": "vm", "name": "SW-20250720", "node_id": "5551e8d2-2613-4bf8-8db1-c66eeb1a5213", "node_type": "qemu", "properties": {"adapters": 16, "hda_disk_image": "vios_l2-adventerprisek9-m.ssa.high_iron_20200929.qcow2", "ram": 1024}, "template_id": "d877284d-a63d-41de-8d62-00bebcc28798", "x": -1, "y": 180},
+            {"compute_id": "vm", "name": "PC-VLAN10", "node_id": "f19f2fcd-384e-4de7-81f1-f52bd2fca649", "node_type": "docker", "properties": {"adapters": 1, "image": "alpine:latest"}, "template_id": "3c492563-51c2-4e7e-b466-bea9253585c6", "x": -180, "y": 341},
+            {"compute_id": "vm", "name": "PC-VLAN20", "node_id": "7aba6b68-a67f-45eb-b223-85c018c580de", "node_type": "docker", "properties": {"adapters": 1, "image": "alpine:latest"}, "template_id": "3c492563-51c2-4e7e-b466-bea9253585c6", "x": 180, "y": 340},
+            {"compute_id": "vm", "name": "MGMT-Cloud", "node_id": "83e29fb0-9ead-453f-a2a0-85e01c4f50ca", "node_type": "nat", "x": -260, "y": -60}
+        ]
+    },
+    "type": "topology",
+    "variables": null,
+    "version": "2.2.61",
+    "zoom": 71
+}
